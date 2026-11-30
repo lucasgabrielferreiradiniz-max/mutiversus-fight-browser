@@ -1,0 +1,27 @@
+@font-face {
+  font-family: "bangers";
+  src: url("https://scontent.xx.fbcdn.net/mci_ab/uap/gizmo/?ab_b=m&ab_page=gizmo_fonts_woff2&ab_entry=AQNaFf4vhje-AkNDGUZeu1drGJPei1tjgJy_jYTm-5rp7kK5UlpFHYVPAM5zj_8QAjy13Q") format("woff2");
+  font-weight: 400;
+  font-stretch: 100%;
+  font-style: normal;
+  unicode-range: U+D,U+20,U+41,U+A0,U+C1,U+100-130,U+132-151,U+154-17E,U+18F,U+192,U+19D,U+1A0-1A1,U+1AF-1B0,U+1C4-1CC,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+272,U+2C7,U+2C9,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+1E80-1E85,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AD,U+20B1-20B2,U+20B5,U+20B9-20BA,U+20BC-20BD,U+FFFF;
+  font-display: swap;
+}
+@font-face {
+  font-family: "bangers";
+  src: url("https://scontent.xx.fbcdn.net/mci_ab/uap/gizmo/?ab_b=m&ab_page=gizmo_fonts_woff2&ab_entry=AQONwP_VCMtz9Wq2iuIu65iL4fkvFT0fS-WPiy56LObqVM-TkmGr_pPNLZZtgUIFLFSC") format("woff2");
+  font-weight: 400;
+  font-stretch: 100%;
+  font-style: normal;
+  unicode-range: U+D,U+20-7E,U+A0-AC,U+AE-FF,U+102,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215,U+FFFF;
+  font-display: swap;
+}
+@font-face {
+  font-family: "bangers";
+  src: url("https://scontent.xx.fbcdn.net/mci_ab/uap/gizmo/?ab_b=m&ab_page=gizmo_fonts_woff2&ab_entry=AQPJ6lJ2Ql-c_oqZi6nM5guMiklnFJ3x1GCBRW1GsR_VkrYsX2T2G5axX4858K6eBpPi") format("woff2");
+  font-weight: 400;
+  font-stretch: 100%;
+  font-style: normal;
+  unicode-range: U+D,U+20,U+41,U+A0,U+C1,U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+1EA0-1EF9,U+20AB,U+FFFF;
+  font-display: swap;
+}
