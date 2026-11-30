@@ -74,15 +74,11 @@ body{left:0!important;right:0!important;top:0!important;bottom:0!important}
 #mutiversus-fullscreen-button:active{transform:scale(.95)}
 :fullscreen #mutiversus-fullscreen-button{display:none}
 
-/* Keep selection actions visible; let the character/map details scroll on short 16:9 screens. */
+/* Selection menu: reserve a compact bottom row so all four actions stay visible in 4:3. */
 .mutiversus-select-screen>.relative.z-10.flex-1.min-h-0.flex.flex-col{min-height:0!important}
-.mutiversus-select-content{min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;touch-action:pan-y!important;scrollbar-width:none;padding-bottom:4px!important}
-.mutiversus-select-actions{position:relative!important;z-index:30!important;flex:0 0 auto!important;min-height:48px!important;padding:4px 6px max(4px,env(safe-area-inset-bottom))!important;gap:4px!important;overflow:visible!important}
-.mutiversus-select-actions>button{min-width:0!important;flex-shrink:1!important;white-space:nowrap!important;padding:6px 4px!important;font-size:clamp(9px,1.4vw,13px)!important}
-.mutiversus-select-actions>button:nth-child(1){flex:1 1 70px!important;width:auto!important}
-.mutiversus-select-actions>button:nth-child(2){flex:0 1 auto!important;width:clamp(82px,16vw,116px)!important}
-.mutiversus-select-actions>button:nth-child(3){flex:0 1 auto!important;width:clamp(50px,9vw,66px)!important}
-.mutiversus-select-actions>button:nth-child(4){flex:0 1 auto!important;width:clamp(64px,12vw,86px)!important}
+.mutiversus-select-content{flex:1 1 0!important;min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;touch-action:pan-y!important;scrollbar-width:none;padding-bottom:4px!important}
+.mutiversus-select-actions{position:relative!important;z-index:30!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;flex:0 0 auto!important;min-height:42px!important;box-sizing:border-box!important;padding:4px 6px max(4px,env(safe-area-inset-bottom))!important;gap:4px!important;overflow:visible!important}
+.mutiversus-select-actions>button{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:0!important;max-width:100%!important;min-height:30px!important;height:auto!important;flex:initial!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;padding:5px 2px!important;font-size:clamp(8px,1.6vw,12px)!important;letter-spacing:0!important}
 </style>
 </head>
   <body>
