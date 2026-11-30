@@ -638,5 +638,44 @@ Error generating stack: `+n.message+`
 <script id="mutiversus-fullscreen-control">
 (()=>{const add=()=>{document.documentElement.style.background="#08080b";document.body.style.background="#08080b";document.body.style.margin="0";document.body.style.overflow="hidden";const root=document.getElementById("application");if(root){Object.assign(root.style,{position:"fixed",inset:"0",display:"flex",alignItems:"center",justifyContent:"center",width:"100vw",height:"100dvh",maxWidth:"none",margin:"0",padding:"0",overflow:"hidden",background:"#08080b"});const fit=()=>{const app=root.firstElementChild;if(!app)return;const w=Math.max(1,window.visualViewport?.width||window.innerWidth),h=Math.max(1,window.visualViewport?.height||window.innerHeight);if(root.querySelector(".mutiversus-hud-fullscreen")){Object.assign(app.style,{position:"fixed",inset:"0",left:"0",top:"0",right:"0",bottom:"0",maxWidth:"none",maxHeight:"none",minWidth:"0",minHeight:"0",margin:"0",padding:"0",overflow:"hidden",transform:"none",transformOrigin:"center center"});app.style.setProperty("width","100vw","important");app.style.setProperty("height","100dvh","important");app.style.setProperty("aspect-ratio","auto","important");return;}if(w>=h){const height=Math.min(h,w*7/10),width=height*10/7;Object.assign(app.style,{position:"relative",left:"auto",top:"auto",right:"auto",bottom:"auto",maxWidth:"none",maxHeight:"none",minWidth:"0",minHeight:"0",margin:"0",padding:"0",overflow:"hidden",transform:"none",transformOrigin:"center center"});app.style.setProperty("width",width+"px","important");app.style.setProperty("height",height+"px","important");app.style.setProperty("aspect-ratio","10/7","important");}else{const width=Math.min(h,w*10/7),height=width*7/10;Object.assign(app.style,{position:"fixed",left:"50%",top:"50%",right:"auto",bottom:"auto",maxWidth:"none",maxHeight:"none",minWidth:"0",minHeight:"0",margin:"0",padding:"0",overflow:"hidden",transform:"translate(-50%,-50%) rotate(90deg)",transformOrigin:"center center"});app.style.setProperty("width",width+"px","important");app.style.setProperty("height",height+"px","important");app.style.setProperty("aspect-ratio","10/7","important");}};new MutationObserver(fit).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});window.addEventListener("resize",fit,{passive:true});window.addEventListener("orientationchange",()=>setTimeout(fit,100),{passive:true});document.addEventListener("fullscreenchange",fit);window.visualViewport?.addEventListener("resize",fit,{passive:true});requestAnimationFrame(fit);setTimeout(fit,150);setTimeout(fit,700);}if(document.getElementById("mutiversus-fullscreen-button"))return;const b=document.createElement("button");b.id="mutiversus-fullscreen-button";b.type="button";b.setAttribute("aria-label","Abrir jogo em tela cheia");b.title="Abrir jogo em tela cheia";b.textContent="⛶ Tela cheia";b.addEventListener("click",async()=>{try{const el=document.documentElement;const req=el.requestFullscreen||el.webkitRequestFullscreen;if(req)await req.call(el);if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(()=>{});}catch(e){b.textContent="⛶ Tela cheia";}});document.body.appendChild(b);};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add,{once:true});else add();})();
 </script>
+
+<script id="mutiversus-performance-indicator">
+(()=>{
+ const install=()=>{
+  const root=document.getElementById("application"),app=root&&root.firstElementChild;
+  if(!app)return;
+  let box=document.getElementById("mutiversus-performance-indicator-box");
+  if(!box){
+   box=document.createElement("div");box.id="mutiversus-performance-indicator-box";
+   box.setAttribute("aria-label","Indicador de FPS e estimativa de CPU da página");
+   box.title="FPS em tempo real. CPU* é uma estimativa das tarefas longas da página; não mede o uso total do aparelho.";
+   Object.assign(box.style,{position:"absolute",top:"max(6px, env(safe-area-inset-top))",right:"max(8px, env(safe-area-inset-right))",zIndex:"2147483640",display:"flex",alignItems:"center",gap:"7px",padding:"4px 7px",border:"1px solid #777",borderBottom:"2px solid #555",borderRadius:"5px",background:"linear-gradient(180deg,#eeeeee 0%,#b9b9b9 48%,#888888 100%)",boxShadow:"0 1px 5px rgba(0,0,0,.6), inset 0 1px rgba(255,255,255,.8)",color:"#d10d18",font:"900 10px/1.1 ui-monospace, SFMono-Regular, Menlo, monospace",letterSpacing:".2px",whiteSpace:"nowrap",pointerEvents:"none",userSelect:"none",WebkitUserSelect:"none"});
+   const fps=document.createElement("span");fps.id="mutiversus-fps-value";
+   const sep=document.createElement("span");sep.textContent="│";sep.style.opacity=".7";
+   const cpu=document.createElement("span");cpu.id="mutiversus-cpu-value";
+   box.append(fps,sep,cpu);
+  }
+  if(box.parentElement!==app)app.appendChild(box);
+  if(box.dataset.running==="1")return;
+  box.dataset.running="1";
+  const fpsNode=box.querySelector("#mutiversus-fps-value"),cpuNode=box.querySelector("#mutiversus-cpu-value");
+  let last=0,frames=0,lastPaint=0,lastCpuPaint=performance.now(),longTasks=[],fps=0;
+  fpsNode.textContent="FPS --";cpuNode.textContent="CPU* --";
+  if("PerformanceObserver" in window){try{const obs=new PerformanceObserver(list=>{for(const e of list.getEntries()){longTasks.push({start:e.startTime,end:e.startTime+e.duration});}const cutoff=performance.now()-5000;longTasks=longTasks.filter(e=>e.end>cutoff);});obs.observe({type:"longtask",buffered:true});}catch(_){}}
+  const tick=now=>{
+   if(last){if(now-last<2000)frames++;else{frames=0;lastPaint=now;}}
+   last=now;
+   if(!lastPaint)lastPaint=now;
+   if(now-lastPaint>=900){fps=Math.round(frames*1000/(now-lastPaint));fpsNode.textContent="FPS "+fps;frames=0;lastPaint=now;}
+   if(now-lastCpuPaint>=950){const start=now-1000;let busy=0;for(const t of longTasks)busy+=Math.max(0,Math.min(now,t.end)-Math.max(start,t.start));const percent=Math.max(0,Math.min(100,Math.round(busy/1000*100)));cpuNode.textContent="CPU* ~"+percent+"%";lastCpuPaint=now;longTasks=longTasks.filter(t=>t.end>start);}
+   requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+ };
+ const start=()=>{const root=document.getElementById("application");if(!root){setTimeout(start,100);return;}install();new MutationObserver(install).observe(root,{childList:true,subtree:true});};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+})();
+</script>
+
 </body>
 </html>
